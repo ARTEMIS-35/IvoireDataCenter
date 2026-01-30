@@ -1,0 +1,217 @@
+:root {
+  --Orange: #FF7A00;
+  --Blanc:white;
+  --Black:black;
+  --Ligth-Black:rgb(43, 43, 43);
+   
+   --montserrat: 'Montserrat', sans-serif;
+  --inter: 'Inter', sans-serif;
+
+  /* Poids de police */
+  --medium: 500;
+  --semibold: 600;
+  --bold: 700;
+}
+html{
+    font-size: 16px;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    padding-top: calc(12vh); 
+}
+/* ================= HEADER ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.4rem;
+    height: 12vh;
+    border-bottom: 1px solid var(--Blanc);
+    width: 100%;
+
+    /* ✅ Header fixe */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    background-color: var(--Black); /* ou transparent si tu veux */
+}
+/* LOGO */
+.logoH {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logoH img {
+  width: 34px;
+}
+
+.logoH h1 {
+  font-family: var(--montserrat);
+  font-weight: var(--bold);
+  font-size: 1.25rem;
+   color: var(--Blanc);
+}
+/* BLOQUE DROITE */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+
+
+.add {
+    color: var(--Blanc);
+    font-size: 1rem;
+    font-weight: var(--semibold);
+    font-family: var(--montserrat);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.add:hover{
+    color: var(--Orange);
+}
+.actions{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+}
+.download{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    width: auto;
+    height: auto;
+    padding: 0.5rem ;
+    background-color: var(--Orange);
+    border: none;
+    color: var(--Blanc);
+    font-size: 1rem;
+    font-weight: var(--medium);
+    font-family: var(--montserrat);
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* COMPTE */
+.compte {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.compte i {
+    font-size: 1.3rem;
+    padding: 8px;
+    border-radius: 50%;
+    color: var(--Black);
+    transition: 0.3s;
+    background-color: whitesmoke;
+}
+
+.compte i:hover {
+    background: var(--Orange);
+    color: var(--Blanc);
+}
+
+#name {
+    color: var(--Blanc);
+    font-weight: var(--bold);
+    font-size: 0.95rem;
+    font-family: var(--montserrat);
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  
+header{
+    padding: 1rem;
+
+}
+    #name{
+        display: none;
+    }
+    .add{
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 570px) {
+  
+header{
+    padding: 0.7rem;
+
+}
+   
+    .add span{
+        display: none;
+    }
+}
+
+@media (max-width: 570px) {
+  
+.download{
+    display: none;
+}
+}
+
+
+
+.domaines {
+    width: 100%;
+    background: var(--Ligth-Black);
+    padding: 0.8rem 0;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.domaines ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem; /* espace entre les rubriques */
+    flex-wrap: wrap; /* passe à la ligne si pas assez de place */
+    padding: 0;
+    margin: 0;
+}
+
+.domaines ul li.rubrique {
+    font-family: var(--montserrat);
+    font-weight: var(--semibold);
+    color: var(--Blanc);
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.domaines ul li.rubrique:hover {
+    background: var(--Orange);
+    color: var(--Blanc);
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .domaines ul {
+        gap: 1rem;
+    }
+
+    .domaines ul li.rubrique {
+        padding: 5px 10px;
+        font-size: 0.9rem;
+    }
+}
+

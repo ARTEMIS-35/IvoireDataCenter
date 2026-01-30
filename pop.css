@@ -1,0 +1,237 @@
+/* ===============================
+   VARIABLES
+================================ */
+:root {
+  --Orange: #FF7A00;
+  --Blanc: #fff;
+  --Black: #0f0f0f;
+  --Ligth-Black: #1a1a1a;
+  --montserrat: 'Montserrat', sans-serif;
+  --inter: 'Inter', sans-serif;
+  --medium: 500;
+  --semibold: 600;
+  --bold: 700;
+}
+
+/* ===============================
+   OVERLAY
+================================ */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 999;
+}
+
+#overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===============================
+   POPUP
+================================ */
+#popAdd {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  background: var(--Black);
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  color: var(--Blanc);
+  font-family: var(--inter);
+  overflow-y: auto; /* Scroll interne si nécessaire */
+  transition: 0.35s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+#popAdd.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ===============================
+   HEADER
+================================ */
+.popup-header h2 {
+  font-family: var(--montserrat);
+  font-weight: var(--bold);
+  margin-bottom: 4px;
+  font-size: 1.6rem;
+}
+
+.popup-header p {
+  font-size: 0.85rem;
+  color: #bbb;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+/* ===============================
+   FORM
+================================ */
+.popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: var(--semibold);
+  margin-bottom: 8px;
+  display: block;
+  color: #fff;
+}
+
+input[type="text"],
+input[type="file"],
+textarea {
+  font-family: var(--inter);
+}
+
+/* ===============================
+   CATEGORIES
+================================ */
+.categorie-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.categorie-list li {
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  border-radius: 20px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.08);
+  transition: 0.25s ease;
+  color: #fff;
+}
+
+.categorie-list li:hover,
+.categorie-list li.active {
+  background: var(--Orange);
+  color: #fff;
+}
+
+/* ===============================
+   UPLOAD
+================================ */
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 1.2rem;
+  border: 2px dashed var(--Orange);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.upload-label i {
+  font-size: 1.6rem;
+  color: var(--Orange);
+}
+
+.upload-label span {
+  font-size: 0.85rem;
+  font-weight: var(--semibold);
+}
+
+.upload-label small {
+  font-size: 0.7rem;
+  color: #ccc;
+}
+
+.upload-label:hover {
+  background: rgba(255,122,0,0.1);
+}
+
+/* Cache input */
+input[type="file"] {
+  display: none;
+}
+
+/* ===============================
+   INPUTS & TEXTAREA
+================================ */
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  background: rgba(255,255,255,0.12);
+}
+
+/* Textarea spécifique */
+textarea {
+  min-height: 90px;
+  resize: none;
+}
+
+/* ===============================
+   FORM ACTIONS
+================================ */
+.form-actions input[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background: var(--Orange);
+  border: none;
+  border-radius: 24px;
+  font-weight: var(--semibold);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.25s ease;
+  font-size: 1rem;
+}
+
+.form-actions input[type="submit"]:hover {
+  background: #e96f00;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  background: rgba(255,255,255,0.12);
+}
+

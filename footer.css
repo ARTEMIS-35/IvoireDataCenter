@@ -1,0 +1,160 @@
+:root {
+  --Orange: #FF7A00;
+  --Blanc:white;
+  --Black:black;
+  --Ligth-Black:rgb(43, 43, 43);
+   
+   --montserrat: 'Montserrat', sans-serif;
+  --inter: 'Inter', sans-serif;
+
+  /* Poids de police */
+  --medium: 500;
+  --semibold: 600;
+  --bold: 700;
+}
+html{
+    font-size: 16px;
+}
+/* ================= FOOTER ================= */
+
+footer {
+  font-family: var(--inter);
+}
+
+/* ---------- HAUT ---------- */
+.footerTop {
+  background: linear-gradient(180deg, #050505, #0d0d0d);
+  padding: 4rem 1.5rem 3rem;
+}
+
+.footerGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+}
+
+/* ---------- BRAND ---------- */
+.footerBrand img {
+  width: 52px;
+  margin-bottom: 0.8rem;
+}
+
+.footerBrand h3 {
+  font-family: var(--montserrat);
+  font-size: 1.4rem;
+  font-weight: var(--bold);
+  margin-bottom: 0.6rem;
+}
+
+.footerBrand p {
+  font-size: 0.9rem;
+  color: #bdbdbd;
+  line-height: 1.6;
+}
+
+/* ---------- COLONNES ---------- */
+.footerCol h4 {
+  font-family: var(--montserrat);
+  font-size: 1rem;
+  font-weight: var(--semibold);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.footerCol h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 30px;
+  height: 2px;
+  background: var(--Orange);
+}
+
+.footerCol ul {
+  list-style: none;
+}
+
+.footerCol ul li {
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+  color: #cfcfcf;
+}
+
+.footerCol ul li a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footerCol ul li a:hover {
+  color: var(--Orange);
+  padding-left: 6px;
+}
+
+/* ---------- HACKATHON ---------- */
+.footerHack {
+  text-align: center;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  padding-left: 2rem;
+}
+
+.hackLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #aaa;
+  margin-bottom: 0.4rem;
+}
+
+.footerHack strong {
+  display: block;
+  font-family: var(--montserrat);
+  font-size: 1.1rem;
+  color: var(--Orange);
+  margin-bottom: 0.8rem;
+}
+
+.footerHack img {
+  width: 100%;
+  background-color: white;
+}
+
+/* ---------- BAS ---------- */
+.footerBottom {
+  background: white;
+  color: #111;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+
+.footerBottom span {
+  font-weight: var(--semibold);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .footerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footerHack {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footerCol h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

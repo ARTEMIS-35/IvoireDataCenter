@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>IvoireData-Accueil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="news-Accueil.css">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="objectif.css">
+    <link rel="stylesheet" href="dev.css">
+    <link rel="stylesheet" href="devOps.css">
+    <link rel="stylesheet" href="footer.css">
+</head>
+
+<body>
+    <header id="acc">
+        <section class="nav-bar">
+            <div class="logoH">
+                <img src="logoIvoireDat.png" alt="">
+                <h1>IvoireData</h1>
+            </div>
+            <div class="nav">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" placeholder="Rechercher sur IvoireData" />
+                </div>
+                <div class="compteC">
+                    <button id="btnSingn" onclick="window.location.href='inscription.html'">Creé un compte</button>
+                    <p><a href="connexion.html">Se connecter</a></p>
+                </div>
+            </div>
+        </section>
+        <section class="hero">
+            <h1 class="title-hero">ACCÉDEZ AUX DONNÉES PUBLIQUES</h1>
+            <div class="design-hero">
+                <h1 class="title-hero">PARTAGEZ VOS INFORMATIONS</h1>
+                <span class="barre"></span>
+            </div>
+            <h2 class="sub-title">Informations partagé avec les sources.</h2>
+
+            <button id="btn-publier"  id="btnSingn" onclick="window.location.href='connexion.html'"><i class="fa-solid fa-plus"></i> Publier sur IvoireData</button>
+
+
+        </section>
+       
+    </header>
+<nav class="dommaine" id="domm">
+    <ul>
+        <li class="rubrique"onclick="window.location.href='connexion.html'" >Education</li>
+        <li class="rubrique"onclick="window.location.href='connexion.html'">Economie</li>
+        <li class="rubrique"onclick="window.location.href='connexion.html'">Sport</li>
+        <li class="rubrique"onclick="window.location.href='connexion.html'">Santé</li>
+        <li class="rubrique"onclick="window.location.href='connexion.html'">Politique</li>
+        <li class="rubrique"onclick="window.location.href='connexion.html'">Administration</li>
+          <li class="rubrique"onclick="window.location.href='connexion.html'">Autres</li>
+    </ul>
+</nav><main class="newsHero" id="stats">
+  <h2 class="titleHe">Portail de données publiques</h2>
+
+  <div class="her-news">
+
+    <!-- GAUCHE -->
+    <div class="logH">
+      <img src="logoIvoireDat.png" alt="IvoireData">
+      <p class="texteH">
+        Accéder aux données publiques en Côte d’Ivoire
+        n’a jamais été aussi simple qu’aujourd’hui.
+      </p>
+    </div>
+
+    <!-- DROITE -->
+    <div class="arg">
+
+      <div class="argRow">
+        <div class="boxArg">
+          <i class="fa-solid fa-download"></i>
+          <p>Téléchargements </p>
+          <span id="down"></span>
+        </div>
+
+        <div class="boxArg">
+          <i class="fa-solid fa-file-lines"></i>
+          <p>Jeux de données</p>
+          <span id="data"></span>
+        </div>
+      </div>
+
+      <div class="argRow">
+        <div class="boxArg">
+          <i class="fa-solid fa-cubes"></i>
+          <p>Catégories</p>
+          <span id="secteur"></span>
+        </div>
+
+        <div class="boxArg">
+          <i class="fa-solid fa-user"></i>
+          <p>Utilisateurs</p>
+          <span id="user"></span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+    <section class="objectif" id="obdj">
+ <h2 class="titleDesign">Nos objectifs </h2>
+ Construire un portail de données pour la communauté par ces moyens :
+ <div class="CadresObj">
+    <div class="cadre">
+      Faciliter l’accès aux données publiques en Côte d’Ivoire
+    </div>
+     <div class="cadre">
+     Sécuriser et fiabiliser les données collectées
+    </div>
+     <div class="cadre">
+   Impliquer les citoyens dans la production de données publiques
+    </div>
+     <div class="cadre">
+Valoriser les données pour l’innovation et la prise de décision
+    </div>
+
+ </div>
+    </section>
+
+    <main class="dev">
+        <div class="part">
+            <h2 class="titleHe" style="color: black;">Pour les développeurs </h2>
+            <p class="textDev">
+                Vous pourrez télecharger nos données récolter 
+sous pour les utiliser dans vos différentes
+applications et sites web .
+            </p>
+            <button id="UseApi"onclick="window.location.href='connexion.php'">Télecharger des données</button>
+        </div>
+        <img src="https://www.seo-analyse.com/wp-content/uploads/2022/04/api-e1649279794668-1536x752.jpg" alt="">
+    </main>
+
+    <section class="solution" id="solu">
+        <h2 class="titleDesign" >Notre solution </h2>
+     <p class="desc-ops"><span style="color: #FF7A00;">IvoireData</span> est une solution tech qui bénéficie a tous développeurs comme utilisateurs. </p> 
+<div class="boxSolution">
+    <div class="boxUsers">
+        <h4 class="perso">Pour les utilisateurs</h4>
+        <p class="avantages">Vous vous informez tous en contribuant a informer les autres sur tous les domaines dans la cote d’ivoire.</p>
+        <p class="act">Tout ça  à travers ces 3 actions :</p>
+        <ul>
+            <li>Lecture</li>
+            <li>Vérifications</li>
+            <li>Partage</li>
+        </ul>
+    </div>
+
+    <div class="devOps">
+        <h4 class="perso">Pour les Développeurs</h4>
+        <p class="avantages"> Trouvez une api de gestion de donnée et d’informations en Afrique et plus precisemennt en Cote d’ivoire sera plus qu’un jeu d’enfant  . En utilisant notre api vous beneficierez de toutes les données partager par nos utilisateurs pour les intégrer a vos différentes applications et sites web .</p>
+    </div>
+
+</div>
+    </section>
+ <footer>
+
+  <div class="footerTop">
+    <div class="footerGrid">
+
+      <div class="footerBrand">
+        <img src="logoIvoireDat.png" alt="IvoireData">
+        <h3>IvoireData</h3>
+        <p>
+          Plateforme d’information et de données ouvertes
+          dédiée à l’Afrique et à la Côte d’Ivoire.
+        </p>
+      </div>
+
+      <div class="footerCol">
+        <h4>Liens utiles</h4>
+        <ul>
+          <li><a href="#acc">Accueil</a></li>
+          <li><a href="#domm">Domaines</a></li>
+          <li><a href="#stats">Statistiques</a></li>
+          <li><a href="#obdj">Objectifs</a></li>
+           <li><a href="#solu">Solution</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4>Domaines</h4>
+        <ul>
+           <li onclick="window.location.href='connexion.php'">Actualités</li>
+        <li onclick="window.location.href='connexion.php'">Economie</li>
+        <li onclick="window.location.href='connexion.php'">Sport</li>
+        <li onclick="window.location.href='connexion.php'">Santé</li>
+        <li onclick="window.location.href='connexion.php'">Politique</li>
+        <li onclick="window.location.href='connexion.php'">Divers</li>
+        </ul>
+      </div>
+
+      <div class="footerHack">
+        <p class="hackLabel">Projet du hackathon</p>
+        <strong>HACKAREDIS</strong>
+        <img src="https://hackaton.iua-redis.tech/static/media/logoHackaRedis.a9a37007d68f54d4ac7d.png" alt="Hackaredis">
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footerBottom">
+   Tous droits reservés - réaliser par la  Brigade Akatsuki
+  </div>
+
+</footer>
+
+    <script>
+    let secteur=document.getElementById("secteur");
+     let user=document.getElementById("user");
+      let donnee=document.getElementById("data");
+      let download=document.getElementById("down");
+            function Count(){
+                fetch("statistique.php",{
+                    method:'GET',
+                    headers:{
+                        "Content-Type":"application/json"
+                    }
+                })
+                .then(response=>{
+                    if(!response.ok){
+                        throw new Error("Erreur serveur");
+                    }
+                return response.json();
+                })
+                .then(data=>{
+                    if(!data.success){
+                        console.log("pas de chargement");
+                    }
+                    console.log(data);
+                    secteur.textContent=data.stats_globales.total_secteurs;
+                    donnee.textContent=data.stats_globales.total_datasets;
+                    user.textContent=data.stats_globales.total_utilisateurs;
+                    download.textContent=data.stats_globales.total_telechargements;
+                })
+                .catch(error=>console.error("erreur",error));
+            }
+            window.onload=Count;
+    </script>
+    <script src="infoAcc.js"></script>
+</body>
+
+</html>

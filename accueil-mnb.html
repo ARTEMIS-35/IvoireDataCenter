@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>IvoireData</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="acc-head.css">
+    <link rel="stylesheet" href="burger.css">
+    <link rel="stylesheet" href="types.css">
+    <link rel="stylesheet" href="pop.css">
+    <link rel="stylesheet" href="fitre.css">
+    <style>
+        .feeling {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.feeling i {
+  font-size: 18px;
+  cursor: pointer;
+  color: #aaa;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+/* Hover */
+.feeling i:hover {
+  transform: scale(1.2);
+}
+
+/* Like */
+.feeling .like:hover {
+  color: #4CAF50;
+}
+
+/* Dislike */
+.feeling .dislike:hover {
+  color: #F44336;
+}
+
+/* État actif */
+.feeling i.active.like {
+  color: #4CAF50;
+}
+
+.feeling i.active.dislike {
+  color: #F44336;
+}
+
+    </style>
+</head>
+<body>
+<header>
+    <!-- LOGO -->
+    <div class="logoH">
+        <img src="logoIvoireDat.png" alt="Logo IvoireData">
+        <h1>IvoireData</h1>
+    </div>
+    <div class="actions">
+  <p class="add" id="add" ><i class="fa-solid fa-plus"></i> Ajouter<span>une donnée</span>  </p>
+<a href="#cat" style="text-decoration:none;">  <button  id="download" class="download"><i class="fa-solid fa-download"></i>Télecharger une donnée</button></a>
+    </div>
+    
+
+    <!-- NAV / DROITE -->
+    <nav class="nav-right">
+ <div class="compte">
+                <i class="fa-solid fa-user"></i>
+                <p id="highprenom" style="color: white;"></p>
+            </div>
+        
+    </nav>
+</header>
+
+<div class="overlay"></div>
+
+<div class="burger">
+    <div class="burger-header">
+        <h1>Mon compte</h1>
+        <i class="fa-solid fa-xmark close-burger"></i>
+    </div>
+    <h2 class="attribut" id="prenom">Nom: <span></span></h2>
+    <h2 class="attribut" id="nom">Prénom: <span></span></h2>
+    <h2 class="attribut" id="email">Email: <span></span></h2>
+    <h2 class="attribut" >Score de fiabilité: <span id="score"></span></h2>
+
+</div>
+<script>
+    const compte = document.querySelector('.compte');
+const burger = document.querySelector('.burger');
+const overlay = document.querySelector('.overlay');
+const closeBtn = document.querySelector('.close-burger');
+
+function toggleBurger(show) {
+    if(show){
+        burger.classList.add('show');
+        overlay.style.display = 'block';
+ document.body.style.overflow = 'hidden';
+    } else {
+        burger.classList.remove('show');
+        overlay.style.display = 'none';
+         document.body.style.overflow = 'scroll';
+    }
+}
+
+compte.addEventListener('click', () => toggleBurger(!burger.classList.contains('show')));
+closeBtn.addEventListener('click', () => toggleBurger(false));
+overlay.addEventListener('click', () => toggleBurger(false));
+
+</script>
+<section class="donnee-hero" id="contain-box">
+    <h2 class="titleHe">Catégories de données</h2>
+    
+    <div class="box">
+        <i class="fa-solid fa-ellipsis"></i>
+        <h1>Autres</h1>
+        <p>Jeu de données en rapport avec d'autres domaines</p>
+        <span id="autres">30</span>
+    </div>
+</section>
+
+<main class="filtre" id="cat" >
+    <h3>Catalogue de données</h3>
+  <p >Explorez et téléchargez les jeux de données officiels de la République de Côte d’Ivoire. Toutes les données sont disponibles en formats ouverts et réutilisables.</p>
+  <div class="categorie" >
+     <ul id="display-sec">
+        <li class="r-defaut" id="Tous">Toutes les categorie</li>
+            <li class="rubrique" id="C-educ">Education</li>
+     
+    </ul>
+
+  </div>
+
+  <h5>Tous les jeux de données</h5>
+
+<div class="conteneur" id="container">
+ 
+  </div>
+</main>
+<div id="overlay"></div>
+    <div id="popAdd" class="popup">
+
+  <!-- HEADER -->
+  <div class="popup-header">
+    <h2>Publier une donnée</h2>
+    <p>Ajoutez une ressource et rendez-la accessible à la communauté</p>
+  </div>
+ 
+
+
+  <!-- FORM -->
+  <form class="popup-form" id="form">
+
+    <!-- CATEGORIES -->
+    <div class="form-group">
+    <label>Catégorie</label>
+        <ul class="categorie-list" id="sec" >
+        </ul>
+    </div>
+     <!-- Titre -->
+     <div class="form-group">
+      <label for="titre">titre</label>
+      <input name="titre" placeholder="titre de la donnée..."></input>
+    </div>
+    <!-- UPLOAD -->
+    <div class="form-group" >
+      <label>Fichier ou image</label>
+
+      <label for="uploadFile" class="upload-label">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <span>Choisir un fichier ou une image</span>
+        <small>PNG, JPG, PDF, DOC…</small>
+      </label>
+      <input type="file" id="uploadFile" name="fichier" accept="image/*,.pdf,.doc,.docx" />
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="form-group">
+      <label for="description">Description de la ressource</label>
+      <textarea name="description" placeholder="Décrivez brièvement la donnée..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="source">source</label>
+      <input name="source" placeholder="ajouter la source"></input>
+    </div>
+    <div class="form-group">
+      <label for="type">type</label>
+      <input name="type" placeholder="ajouter le type "></input>
+    </div>
+    <!-- ACTION -->
+    <div class="form-actions">
+      <input type="submit" value="Envoyer la donnée">
+    </div>
+
+  </form>
+
+</div>
+<style>
+        /* ===============================
+   VARIABLES
+================================ */
+:root {
+  --Orange: #FF7A00;
+  --Blanc: #fff;
+  --Black: #0f0f0f;
+  --Ligth-Black: #1a1a1a;
+  --montserrat: 'Montserrat', sans-serif;
+  --inter: 'Inter', sans-serif;
+  --medium: 500;
+  --semibold: 600;
+  --bold: 700;
+}
+
+/* ===============================
+   OVERLAY
+================================ */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+  z-index: 999;
+}
+
+#overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===============================
+   POPUP
+================================ */
+#popAdd {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  background: var(--Black);
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  color: var(--Blanc);
+  font-family: var(--inter);
+  overflow-y: auto; /* Scroll interne si nécessaire */
+  transition: 0.35s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+#popAdd.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ===============================
+   HEADER
+================================ */
+.popup-header h2 {
+  font-family: var(--montserrat);
+  font-weight: var(--bold);
+  margin-bottom: 4px;
+  font-size: 1.6rem;
+}
+
+.popup-header p {
+  font-size: 0.85rem;
+  color: #bbb;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+/* ===============================
+   FORM
+================================ */
+.popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: var(--semibold);
+  margin-bottom: 8px;
+  display: block;
+  color: #fff;
+}
+
+input[type="text"],
+input[type="file"],
+textarea {
+  font-family: var(--inter);
+}
+
+/* ===============================
+   CATEGORIES
+================================ */
+.categorie-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.categorie-list li {
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  border-radius: 20px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.08);
+  transition: 0.25s ease;
+  color: #fff;
+}
+
+.categorie-list li:hover,
+.categorie-list li.active {
+  background: var(--Orange);
+  color: #fff;
+}
+
+/* ===============================
+   UPLOAD
+================================ */
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 1.2rem;
+  border: 2px dashed var(--Orange);
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.upload-label i {
+  font-size: 1.6rem;
+  color: var(--Orange);
+}
+
+.upload-label span {
+  font-size: 0.85rem;
+  font-weight: var(--semibold);
+}
+
+.upload-label small {
+  font-size: 0.7rem;
+  color: #ccc;
+}
+
+.upload-label:hover {
+  background: rgba(255,122,0,0.1);
+}
+
+/* Cache input */
+input[type="file"] {
+  display: none;
+}
+
+/* ===============================
+   INPUTS & TEXTAREA
+================================ */
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  background: rgba(255,255,255,0.12);
+}
+
+/* Textarea spécifique */
+textarea {
+  min-height: 90px;
+  resize: none;
+}
+
+/* ===============================
+   FORM ACTIONS
+================================ */
+.form-actions input[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background: var(--Orange);
+  border: none;
+  border-radius: 24px;
+  font-weight: var(--semibold);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.25s ease;
+  font-size: 1rem;
+}
+
+.form-actions input[type="submit"]:hover {
+  background: #e96f00;
+}
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const btnAdd = document.getElementById("add");
+    const popup = document.getElementById("popAdd");
+    const overlay = document.getElementById("overlay");
+
+    /* Sécurité : si #add n'existe pas */
+    if (!btnAdd) return;
+
+    /* OUVERTURE */
+    btnAdd.addEventListener("click", (e) => {
+      e.preventDefault();
+      popup.classList.add("active");
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden"; // bloque le scroll
+    });
+
+    /* FERMETURE OVERLAY */
+    overlay.addEventListener("click", closePopup);
+
+    /* FERMETURE ESC */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePopup();
+    });
+
+    function closePopup() {
+      popup.classList.remove("active");
+      overlay.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    /* ===============================
+       GESTION CATEGORIES (1 ACTIVE)
+    ================================ */
+    const categories = document.querySelectorAll(".categorie-list li");
+
+    categories.forEach(cat => {
+      cat.addEventListener("click", () => {
+        categories.forEach(c => c.classList.remove("active"));
+        cat.classList.add("active");
+      });
+    });
+
+    /* ===============================
+       NOM DU FICHIER UPLOAD
+    ================================ */
+    const fileInput = document.getElementById("uploadFile");
+    const labelSpan = document.querySelector(".upload-label span");
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length > 0) {
+        labelSpan.textContent = fileInput.files[0].name;
+      }
+    });
+
+    /* ===============================
+       EMPÊCHER SUBMIT AUTO (TEST)
+    ================================ */
+
+  });
+   const container=document.getElementById("container");
+        const nom=document.getElementById("nom");
+        const high=document.getElementById("highprenom")
+        const prenom=document.getElementById("prenom");
+        const score=document.getElementById("score");
+        const email=document.getElementById("email");
+        const token=localStorage.getItem('token');
+        function display(){
+          
+          console.log("Token récupéré:", token); 
+          
+            fetch("http://localhost:8080/api/ArtemsBank/dashboard",{
+                method:'GET',
+                headers:{
+                    "Authorization":`Bearer ${token}`
+                }
+            })
+            .then(res=>{
+              console.log("status login", res.status);
+              if(!res.ok){
+                  if(res.status===401){
+                    console.log("401 - Token invalide, suppression...");
+                    localStorage.clear();
+                  }
+              throw new Error(`erreur ${res.status}`);
+              }
+            
+              return res.json();
+            })
+            .then(data=>{
+                console.log(data);
+                
+                    nom.textContent=data.nom;
+                    high.textContent=data.prenom;
+                    prenom.textContent=data.prenom;
+                    score.textContent=data.score;
+                    email.textContent=data.email;
+            
+            })
+            .catch(error=>console.error("erreur: ",error));
+        }
+        
+        
+          //-----------------------------------------------------post---------------------------------------------//
+        let secteur=document.getElementById("sec");
+        
+        let select= document.getElementById("file");
+
+            //----------------------------Get secteur-----------------------------------//
+    let fil=[];
+    async function getSecteurOnce() {
+        try {
+            const res= await  fetch("http://localhost:8080/api/ArtemsBank/secteur",{
+                method:'GET',
+                headers:{
+                    "Authorization":`Bearer ${token}`
+                }
+              });
+            const data= await res.json();
+            
+            fil=data;
+            getsecteurs(fil);
+            filtre(fil);
+            console.log(data);
+        } catch (error) {
+            console.error("erreur: ",error);
+        }
+    }
+    
+    function getsecteurs(hight){
+        secteur.innertHtml=``;
+        hight.forEach(sec=>{
+                    const ops= document.createElement("li");
+                    ops.dataset_id= sec.id;
+                    ops.textContent= sec.nom;
+                    ops.className="btn-secteurs";
+                    secteur.appendChild(ops);
+                    })
+                    let Ids=null;
+                    secteur.addEventListener("click",e=>{
+                        if(e.target.classList.contains("btn-secteurs")){
+                            secteur.querySelectorAll(".btn-secteurs").forEach(li => li.classList.remove("active"));
+                            e.target.classList.add("active");
+                            Ids=e.target.dataset_id;
+                            
+                        }
+                    })
+
+                    window.getsecteurs=()=>Ids;
+            }
+            //--------------------------------POST----------------------//
+            const Form=document.getElementById("form");
+  async function Post(e){
+    e.preventDefault();
+    const formData= new FormData(Form);
+    const id_secteur=window.getsecteurs();
+
+    console.log("Catégorie envoyée :",id_secteur );
+    if(!id_secteur){
+        alert("veuillez choisir un secteur");
+        return;
+    }
+    // ✅ Vérifiez que tous les champs sont remplis
+    if(!Form.titre.value || !Form.description.value || !Form.source.value || !Form.type.value) {
+        alert("Veuillez remplir tous les champs");
+        return;
+    }
+    
+    const data={
+        titre:Form.titre.value,
+        description:Form.description.value,
+        source:Form.source.value,
+        type:Form.type.value,
+        idSecteur:parseInt(id_secteur)
+    }
+    formData.append("data",
+        new Blob([JSON.stringify(data)],{type:"application/json"})
+    );
+    if(Form.fichier.files && Form.fichier.files.length===0){
+       alert("Veuillez sélectionner un fichier");
+        console.error("Aucun fichier sélectionné");
+        return;
+    
+    }
+    const file=Form.fichier.files[0];
+    console.log("file:",file.name);
+    formData.append("file",file);
+    try {
+          const res= await fetch("http://localhost:8080/api/ArtemsBank/post",{
+            method:'POST',
+            headers:{"Authorization":`Bearer ${token}`
+                },
+                body:formData
+                });
+                const data= await res.json();
+                console.log(data);
+    } catch (e) {
+        console.error("erreur",e)
+    }
+}
+  Form.addEventListener("submit",Post);
+
+const Fill= document.getElementById("container");
+    let tab=[];
+    //-------------------------------------------fetch affichage-----------------------------------------------//
+      async function fill(){
+          try {
+            const res= await fetch("http://localhost:8080/api/ArtemsBank/datasets",{
+                method:'GET',
+                headers:{
+                    "Authorization":`Bearer ${token}`
+                }
+              });
+            const data= await res.json();
+            console.log(data);
+            tab=data;
+            afficher(tab);
+            }
+          catch (error) {
+            console.error("erreur: ",error);
+          }
+    }
+        //------------------------------------------affichage initial-----------------------------//
+        function afficher(datasets){
+        Fill.innerHTML = "";
+            datasets.forEach(ds => {
+                        const card=document.createElement("div");
+                        card.classList.add("card-wrapper");
+                        card.dataset.secteur=ds.id_secteur;
+                        const likeClass = ds.user_reaction === "like" ? "active" : "";
+                        const dislikeClass = ds.user_reaction === "dislike" ? "active" : "";
+                        card.innerHTML=`
+                        <div class="cadreD">
+                            <div class="infos">
+                                <div class="para">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                    <p class="T-score">Score de fiabilté: <span id="score">${ds.score_fiabilite}</span></p>
+                                </div>
+                                    <p id="nameUsers">
+                                        <i class="fa-solid fa-user"></i>
+                                        ${ds.user.nom}  ${ds.user.prenom}
+                                    </p>
+                            </div>
+
+                        <div class="body">
+                            <h1 >${ds.titre}</h1>
+                                <span id="dom">${ds.secteur.nom}</span>
+                                <p style="margin:10px 0 ;">Type de donnée: <span id="type">${ds.type}</span></p>
+                                <p id="description">${ds.description}</p>
+                        </div>
+                        <div class="grp">
+                            <p>Sources: <span id="src">${ds.source}</span></p>
+                        </div>
+                            <button id="dow-donne" data-file="${ds.chemin_fichier}" divclass="btn-downs">telecharger la ressource </button>
+                    </div>
+                        `;
+                        Fill.appendChild(card);
+                    });
+                  }
+
+//------------------------------------------------------------------------------------------//
+const mom=document.getElementById("contain-box");
+           async function Count(){
+              try {
+                  const res= await  fetch("http://localhost:8080/api/ArtemsBank/statSecteur",{
+                method:'GET',
+                headers:{
+                    "Authorization":`Bearer ${token}`
+                }
+              });
+                  const data = await res.json();
+                  console.log(data);
+                  data.forEach(stat=>{
+                        const stats=document.createElement("div");
+                        stats.innerHTML=`
+                        <div class="box">
+                            <i class="fa-solid fa-ellipsis"></i>
+                            <h1>${stat.nom}</h1>
+                            <p>Jeu de données en rapport avec ${stat.nom} </p>
+                            <span id="autres">${stat.total}</span>
+                        </div>`;
+                        mom.appendChild(stats);
+                    })
+              } catch (error) {
+                console.error("erreur", error);
+              }
+          
+                  }
+                   //-----------------------------------------------------------------------//
+        const choix=document.getElementById("display-sec")
+       
+            function filtre(low){
+                
+                    low.forEach(sec=>{
+                    const bu= document.createElement("li");
+                    bu.id= sec.id;
+                    bu.className="rubrique";
+                    bu.textContent= sec.nom;
+                    choix.appendChild(bu);
+                    })
+
+                    choix.addEventListener("click",e=>{
+                        e.preventDefault();
+                        if(e.target.classList.contains("rubrique")){
+                            const btnsecId=e.target.id;
+                            const cards=Fill.querySelectorAll(".cadreD");
+                            cards.forEach(card=>{
+                            if(btnsecId===card.dataset.secteur){
+                                card.style.display="block";
+                            }
+                            else{
+                                card.style.display="none";
+                            }
+                            })
+                            
+                        }
+                    })
+            }
+        document.addEventListener("DOMContentLoaded",()=>{
+              getSecteurOnce();
+              display();
+               fill();
+               Count();
+               
+        });
+</script>
+<style>
+
+</style>
+
+</body>
+</html>

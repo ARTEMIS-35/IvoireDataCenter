@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="fitre.css">
+    <style>
+        body{
+            gap: 3rem;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="search">
+        <input type="search" id="search">
+    </div>
+    <div class="conteneur" id="container">
+
+    </div>
+    <script>
+    const Fill= document.getElementById("container");
+    let tab=[];
+    //-------------------------------------------fetch affichage-----------------------------------------------//
+        function fill(){
+            fetch("Getpost.php",{
+                method:'GET',
+                credentials:"include"
+            })
+            .then(response=>{
+                    if(!response.ok){
+                        throw new Error("erreur serveur")
+                    }
+                    return response.json();
+                })
+                .then(data=>{
+                    if(!data.success){
+                        console.log(data);
+                        console.log("reprenez svp")
+                    }
+                    console.log(data);
+                    
+                        tab=data.datasets;
+                        afficher(tab);
+                    })
+                    
+            .catch(error=>console.error("erreur: ",error));
+    }
+    //---------------------------------partie de la loupe ----------------------------------//
+    const loupe=document.getElementById("search");
+    loupe.addEventListener("input",()=>{
+        const valeur= loupe.value;
+        const resultat=tab.filter(ds => {
+                    return ds.titre.toLowerCase().includes(valeur.toLowerCase());
+                });
+                console.log("titre filtrés:",resultat);
+                afficher(resultat);
+    })
+
+//------------------------------------------affichage initial-----------------------------//
+        function afficher(datasets){
+        Fill.innerHTML = "";
+            datasets.forEach(ds => {
+                        const card=document.createElement("div");
+                        card.classList.add("card-wrapper");
+                        card.dataset.secteur=ds.id_secteur;
+                        const likeClass = ds.user_reaction === "like" ? "active" : "";
+                        const dislikeClass = ds.user_reaction === "dislike" ? "active" : "";
+                        card.innerHTML=`
+                        <div class="cadreD">
+                            <div class="infos">
+                                <div class="para">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                    <p class="T-score">Score de fiabilté: <span id="score">${ds.score_fiabilite}</span></p>
+                                </div>
+                                    <p id="nameUsers">
+                                        <i class="fa-solid fa-user"></i>
+                                        ${ds.nom}  ${ds.prenom}
+                                    </p>
+                            </div>
+
+                        <div class="body">
+                            <h1 >${ds.titre}</h1>
+                                <span id="dom">${ds.nom_secteur}</span>
+                                <p style="margin:10px 0 ;">Type de donnée: <span id="type">${ds.type_fichier}</span></p>
+                                <p id="description">${ds.description}</p>
+                        </div>
+                        <div class="grp">
+                            <p>Sources: <span id="src">${ds.source}</span></p>
+                        </div>
+                            <button id="dow-donne" data-file="${ds.chemin_fichier}" divclass="btn-downs">telecharger la ressource </button>
+                    </div>
+                        `;
+                        Fill.appendChild(card);
+                    })
+            }
+        document.addEventListener("DOMContentLoaded",()=>{
+            
+            fill();
+        })
+
+    </script>
+</body>
+</html>

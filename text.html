@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        p{
+            justify-content: center;
+            display: flex;
+            align-items: center;
+           
+    border: 2px dashed #FF7A00; /* 2px d'épaisseur, tirets, couleur orange */
+   width: auto;
+   height: auto;
+   padding: 10px 20px;
+
+        }
+    </style>
+    <p>jesuis </p>
+
+    <script>
+        function display(){
+            fetch("http://localhost:8080/api/ArtemsBank/users",{
+                method:'GET',
+                headers:{
+                    "Content-Type":"application/json"
+                }
+            })
+            .then(response=>response.json())
+            .then(data=>{
+                console.log(data);
+                })
+            .catch(error=>console.error("erreur: ",error));
+        }
+        document.addEventListener("DOMContentLoaded",()=>{
+            display();
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+:root {
+  --Orange: #FF7A00;
+  --Blanc:white;
+  --Black:black;
+  --Ligth-Black:rgb(43, 43, 43);
+   
+   --montserrat: 'Montserrat', sans-serif;
+  --inter: 'Inter', sans-serif;
+
+  /* Poids de police */
+  --medium: 500;
+  --semibold: 600;
+  --bold: 700;
+}
+html{
+    font-size: 16px;
+}.newsHero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 3rem 2rem;
+  min-height: 80vh;
+  background: radial-gradient(circle at top, #1a1a1a, #050505);
+  color: white;
+  margin-top: 1.5rem;
+}
+
+.titleHe {
+  font-family: var(--montserrat);
+  font-size: 2.2rem;
+  font-weight: var(--bold);
+  color: white;
+  padding: 0.8rem 1.6rem;
+  border: 2px dashed var(--Orange);
+  border-radius: 14px;
+  display: inline-block;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+
+/* CONTAINER */
+.her-news {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* -------- GAUCHE -------- */
+.logH {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.logH img {
+  width: 90px;
+}
+
+.texteH {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #d6d6d6;
+  max-width: 420px;
+}
+
+/* -------- DROITE -------- */
+.arg {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.argRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* -------- CARDS -------- */
+.boxArg {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boxArg:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+.boxArg i {
+  font-size: 1.6rem;
+  color: var(--Orange);
+}
+
+.boxArg p {
+  font-size: 0.85rem;
+  color: #bdbdbd;
+}
+
+.boxArg span {
+  font-size: 1.6rem;
+  font-weight: var(--bold);
+  font-family: var(--montserrat);
+}
+
+/* -------- RESPONSIVE -------- */
+@media (max-width: 900px) {
+  .her-news {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .logH {
+    align-items: center;
+  }
+
+  .texteH {
+    margin: auto;
+  }
+
+  .newsHero {
+    width: 100%;
+  }
+}
+
+/* -------- RESPONSIVE -------- */
+@media (max-width: 400px) {
+  
+  .argRow {
+ grid-template-columns: 1fr;
+  }
+
+}

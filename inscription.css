@@ -1,0 +1,171 @@
+  :root{--Orange:#FF7A00;
+            --Blanc:white;
+            --Black:black;
+            --montserrat:'Montserrat',sans-serif;
+            --inter:'Inter',sans-serif;--medium:500;
+            --semibold:600;
+            --bold:700;
+        }
+
+        html{font-size:16px}
+
+        *{margin:0;padding:0;
+            box-sizing:border-box
+        }
+
+        body{font-family:var(--inter);
+            display:flex;
+            min-height:100vh;
+            background:var(--Black)
+        }
+
+        .logo{position:absolute;
+            top:20px;
+            left:20px;
+            right:auto;
+            z-index:30;
+            width:80px;
+            height:60px;
+            background-color:#1a1a1a;
+            padding:8px;
+            border-radius:4px;
+        }
+        svg{width:100%;
+            height:100%;
+        }
+
+        .axis{stroke:#444;
+            stroke-width:1.5;
+            fill:none;
+        }
+
+        .arrow{fill:#444}
+        .curve{stroke:#ff8c00;
+            stroke-width:4;
+            fill:none;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+        }
+
+        .right-section{flex:1;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:40px;
+            background:var(--Black);
+            position:relative;
+        }
+
+        .login-container{width:100%;
+            max-width:500px;
+        }
+
+        h1{font-size:2.625rem;
+            font-weight:var(--bold);
+            font-family:var(--montserrat);
+            color:var(--Blanc);
+            margin-bottom:10px;
+        }
+
+        .subtitle{font-size:1rem;
+            color:#aaa;
+            font-weight:var(--medium);
+            margin-bottom:30px;
+        }
+
+        .form-group{margin-bottom:18px;
+        
+        }
+
+        label{display:block;font-size:0.875rem;
+            font-weight:var(--medium);
+            color:var(--Blanc);
+            margin-bottom:8px;
+        }
+
+        .input-wrapper{position:relative}
+
+        input{width:100%;
+            padding:16px 20px;
+            border:2px solid #e8e8e8;
+            border-radius:12px;
+            font-size:0.9375rem;
+            font-family:var(--inter);
+            transition:all .3s ease;
+            background:var(--Blanc);
+            color:var(--Black);
+        }
+
+        input:focus{outline:none;
+            border-color:var(--Orange);
+            box-shadow:0 0 0 4px rgba(255,122,0,.1);
+        }
+
+        input::placeholder{color:#bbb}
+        .helper-text{display:block;
+            font-size:0.8125rem;
+            color:#b5b5b5;
+            margin-top:6px;
+        }
+
+        .error-text{display:block;
+            font-size:0.8125rem;
+            color:#ffb3a0;
+            margin-top:6px;
+            min-height:1.2em;
+        }
+
+        .toggle-password{position:absolute;
+            right:15px;
+            top:50%;
+            transform:translateY(-50%);
+            cursor:pointer;
+            color:#888;
+            font-size:1.25rem;
+            transition:color .3s ease;
+            background:transparent;
+            border:none;
+        }
+
+        .toggle-password:hover{color:var(--Orange)}
+
+        .submit-btn{width:100%;
+            padding:18px;
+            background:linear-gradient(135deg,var(--Orange) 0%,#e66d00 100%);
+            color:var(--Blanc);
+            border:none;
+            border-radius:12px;
+            font-size:1rem;
+            font-weight:var(--semibold);
+            font-family:var(--montserrat);
+            cursor:pointer;
+            transition:all .3s ease;
+            margin-top:20px;
+            box-shadow:0 4px 15px rgba(255,122,0,.3);
+        }
+
+        .submit-btn:hover{transform:translateY(-2px);
+            box-shadow:0 6px 20px rgba(255,122,0,.4);
+            background:linear-gradient(135deg,#e66d00 0%,var(--Orange) 100%);
+        }
+
+        .signup-link{text-align:center;
+            margin-top:16px;
+            font-size:0.875rem;
+            color:#666;
+        }
+
+        .signup-link a{color:var(--Orange);
+            text-decoration:none;
+            font-weight:var(--semibold);
+        }
+
+        @media(max-width:968px)
+
+        {body{flex-direction:column}.logo-text{font-size:1.5rem;
+            position:static;margin-bottom:20px;
+            right:auto;
+            top:auto;
+            display:flex;
+            justify-content:flex-end};
+        }

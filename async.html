@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="fitre.css">
+    <style>
+        body{
+            gap: 3rem;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="search">
+        <input type="search" id="search">
+    </div>
+    <div class="conteneur" id="container">
+        <script>
+            const Fill=document.getElementById("container");
+            let tab=[];
+            const Loupe=document.getElementById("search");
+            
+            async function Getpost() {
+
+                try{
+                    const res= await fetch("Getpost.php");
+                    const data= await res.json();
+                    console.log(data);
+                    tab=data.datasets;
+                    affichage(tab);
+                }
+                catch(e){
+                    console.error("erreur",e);
+                }
+            }
+
+            function affichage(datasets){
+                Fill.innerHTML="";
+
+                datasets.forEach(ds => {
+                    const card=document.createElement("div");
+                    card.innerHTML=`
+                        <div class="cadreD">
+                            <div class="infos">
+                                <div class="para">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                    <p class="T-score">Score de fiabilté: <span id="score">${ds.score_fiabilite}</span></p>
+                                </div>
+                                    <p id="nameUsers">
+                                        <i class="fa-solid fa-user"></i>
+                                        ${ds.nom}  ${ds.prenom}
+                                    </p>
+                            </div>
+
+                        <div class="body">
+                            <h1 >${ds.titre}</h1>
+                                <span id="dom">${ds.nom_secteur}</span>
+                                <p style="margin:10px 0 ;">Type de donnée: <span id="type">${ds.type_fichier}</span></p>
+                                <p id="description">${ds.description}</p>
+                        </div>
+                        <div class="grp">
+                            <p>Sources: <span id="src">${ds.source}</span></p>
+                        </div>
+                            <button id="dow-donne" data-file="${ds.chemin_fichier}" divclass="btn-downs">telecharger la ressource </button>
+                    </div>
+                        `;
+                        Fill.appendChild(card);
+                });
+            }
+            
+            Loupe.addEventListener("input",()=>{
+                let valeur= Loupe.value;
+                let resultat=tab.filter(ds=>{
+                    return ds.nom_secteur.toLowerCase().includes(valeur.toLowerCase());
+                })
+                console.log(resultat);
+                affichage(resultat);
+            })
+
+
+
+            document.addEventListener("DOMContentLoaded",()=>{
+                Getpost();
+            })
+        </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+:root {
+  --Orange: #FF7A00;
+  --Blanc: white;
+  --Black: black;
+  --Ligth-Black: rgb(43, 43, 43);
+
+  --montserrat: 'Montserrat', sans-serif;
+  --inter: 'Inter', sans-serif;
+
+  --medium: 500;
+  --semibold: 600;
+  --bold: 700;
+}
+
+html {
+  font-size: 16px;
+}
+
+/* ===== SECTION OBJECTIFS ===== */
+.objectif {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 60vh;
+  background: var(--Black);
+  gap: 2rem;
+  padding: 2rem 1rem;
+}
+
+
+/* Description */
+.objectif p {
+  color: #ccc;
+  font-family: var(--inter);
+  font-size: 1rem;
+  max-width: 700px;
+  text-align: center;
+  margin-bottom: 2rem;
+  line-height: 1.4rem;
+}
+
+/* CONTENEUR DES CADRES */
+.CadresObj {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1rem;
+}
+
+/* CADRES INDIVIDUELS */
+.cadre {
+  flex: 1 1 200px; /* minimum 200px, prend l’espace disponible */
+  background-color: var(--Blanc);
+  color: var(--Orange);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+  font-family: var(--montserrat);
+  font-weight: var(--semibold);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.cadre:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.cadre h3 {
+  font-family: var(--montserrat);
+  font-weight: var(--semibold);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.cadre p {
+  font-family: var(--inter);
+  font-size: 0.95rem;
+  line-height: 1.3rem;
+  color: #555;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .CadresObj {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .cadre {
+    flex: 1 1 45%;
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .cadre {
+    flex: 1 1 100%;
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,92 @@
+/* ===============================
+   SECTION
+================================ */
+.donnee-hero {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+
+/* ===============================
+   TITRE
+================================ */
+.titleHe {
+  grid-column: 1 / -1;
+  font-family: var(--montserrat);
+  font-size: 2rem;
+  font-weight: var(--bold);
+  color: white;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* ===============================
+   CARTES (PLUS PETITES)
+================================ */
+.donnee-hero .box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 1.4rem 1.2rem;
+  text-align: center;
+  transition: 0.25s ease;
+}
+
+.donnee-hero .box:hover {
+  transform: translateY(-4px);
+  border-color: var(--Orange);
+}
+
+/* ICONES */
+.donnee-hero .box i {
+  font-size: 1.6rem;
+  color: var(--Orange);
+  margin-bottom: 6px;
+}
+
+/* TITRE */
+.donnee-hero .box h1 {
+  font-family: var(--montserrat);
+  font-size: 1rem;
+  font-weight: var(--semibold);
+  color: var(--Blanc);
+}
+
+/* TEXTE */
+.donnee-hero .box p {
+  font-size: 0.78rem;
+  color: #cfcfcf;
+  line-height: 1.4;
+  margin: 6px 0;
+}
+
+/* VALEUR */
+.donnee-hero .box span {
+  font-family: var(--montserrat);
+  font-size: 1.4rem;
+  font-weight: var(--bold);
+  color: var(--Orange);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 1000px) {
+  .donnee-hero {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .donnee-hero {
+    grid-template-columns: repeat(2, 1fr); /* ✅ 2 par ligne */
+    gap: 1rem;
+  }
+
+  .titleHe {
+    font-size: 1.6rem;
+  }
+}

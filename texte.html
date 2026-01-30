@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>HealthTrack - Maquette Noir & Blanc</title>
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: white;
+}
+
+/* CONTENEUR GLOBAL : 2 PAR LIGNE */
+.mockup-container {
+  display: grid;
+  grid-template-columns: repeat(2, 220px);
+  gap: 60px 40px;
+  justify-content: center;
+  position: relative;
+}
+
+/* TELEPHONE */
+.phone {
+  width: 220px; 
+  height: 450px; /* hauteur réduite */
+  background: white;
+  border: 2px solid black;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* HEADER */
+.phone header {
+  background: white;
+  color: black;
+  text-align: center;
+  padding: 10px;
+  border-bottom: 2px solid black;
+}
+
+.phone header h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* CONTENU */
+.content {
+  padding: 10px;
+}
+
+h2 {
+  text-align: center;
+  color: black;
+  font-size: 16px;
+}
+
+p {
+  text-align: center;
+  font-size: 13px;
+  color: black;
+}
+
+/* BOUTONS */
+.btn {
+  width: 100%;
+  padding: 6px;
+  margin-top: 8px;
+  border: 2px solid black;
+  border-radius: 6px;
+  background: white;
+  color: black;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  background: white;
+}
+
+/* FORMULAIRES */
+label {
+  font-size: 12px;
+  font-weight: bold;
+  color: black;
+}
+
+input {
+  width: 100%;
+  padding: 5px;
+  margin: 4px 0 6px;
+  border-radius: 5px;
+  border: 1px solid black;
+}
+
+/* IMPRESSION */
+@media print {
+  body {
+    background: white;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="mockup-container">
+
+  <!-- PAGE 1 : ACCUEIL -->
+  <div class="phone" id="accueil">
+    <header><h1>Accueil</h1></header>
+    <div class="content">
+      <h2>Bienvenue</h2>
+      <p>Suivi simple et efficace de votre santé.</p>
+      <button class="btn" onclick="location.href='#connexion'">Se connecter</button>
+      <button class="btn secondary" onclick="location.href='#inscription'">Créer un compte</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 : CONNEXION -->
+  <div class="phone" id="connexion">
+    <header><h1>Connexion</h1></header>
+    <div class="content">
+      <label>Email</label>
+      <input type="email">
+      <label>Mot de passe</label>
+      <input type="password">
+      <button class="btn" onclick="location.href='#dashboard'">Connexion</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 : INSCRIPTION -->
+  <div class="phone" id="inscription">
+    <header><h1>Inscription</h1></header>
+    <div class="content">
+      <label>Nom complet</label>
+      <input type="text">
+      <label>Email</label>
+      <input type="email">
+      <label>Mot de passe</label>
+      <input type="password">
+      <button class="btn" onclick="location.href='#dashboard'">Créer un compte</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4 : DASHBOARD -->
+  <div class="phone" id="dashboard">
+    <header><h1>Tableau de bord</h1></header>
+    <div class="content">
+      <h2>Suivi santé</h2>
+      <p>Poids : 70 kg</p>
+      <p>Tension : 12/8</p>
+      <p>Fréquence cardiaque : 72 bpm</p>
+
+      <h2>Ajouter données</h2>
+      <form>
+        <label>Poids (kg)</label>
+        <input type="number" placeholder="Ex: 70">
+        <label>Tension (mmHg)</label>
+        <input type="text" placeholder="Ex: 12/8">
+        <label>Fréquence cardiaque (bpm)</label>
+        <input type="number" placeholder="Ex: 72">
+        <button type="submit" class="btn">Ajouter</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

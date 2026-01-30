@@ -1,0 +1,70 @@
+<script>
+    let fil=[];
+    async function getSecteurOnce() {
+        try {
+            const res= await  fetch("http://localhost:8080/api/ArtemsBank/secteur");
+            const data= await res.json();
+            
+            fil=data;
+            getsecteurs(fil);
+            filtre(fil);
+            console.log(data);
+        } catch (error) {
+            console.error("erreur: ",error);
+        }
+    }
+    
+    function getsecteurs(hight){
+        secteur.innertHtml=``;
+        hight.forEach(sec=>{
+                    const ops= document.createElement("li");
+                    ops.dataset_id= sec.id;
+                    ops.textContent= sec.nom;
+                    ops.className="btn-secteurs";
+                    secteur.appendChild(ops);
+                    })
+                    let Ids=null;
+                    secteur.addEventListener("click",e=>{
+                        if(e.target.classList.contains("btn-secteurs")){
+                            secteur.querySelectorAll(".btn-secteurs").forEach(li => li.classList.remove("active"));
+                            e.target.classList.add("active");
+                            Ids=e.target.dataset_id;
+                            
+                        }
+                    })
+
+                    window.getsecteurs=()=>Ids;
+            }
+
+            function filtre(low){
+                
+                    low.forEach(sec=>{
+                    const bu= document.createElement("li");
+                    bu.id= sec.id;
+                    bu.className="rubrique";
+                    bu.textContent= sec.nom;
+                    choix.appendChild(bu);
+                    })
+
+                    choix.addEventListener("click",e=>{
+                        e.preventDefault();
+                        if(e.target.classList.contains("rubrique")){
+                            const btnsecId=e.target.id;
+                            const cards=Fill.querySelectorAll(".cadreD");
+                            cards.forEach(card=>{
+                            if(btnsecId===card.dataset.secteur){
+                                card.style.display="block";
+                            }
+                            else{
+                                card.style.display="none";
+                            }
+                            })
+                            
+                        }
+                    })
+            }
+
+
+
+
+</script>

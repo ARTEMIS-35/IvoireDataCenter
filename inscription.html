@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackaRedis - Inscription</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+
+    <div class="logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <line x1="15" y1="85" x2="15" y2="10" class="axis"/>
+            <polygon points="15,5 12,12 18,12" class="arrow"/>
+            <line x1="15" y1="85" x2="90" y2="85" class="axis"/>
+            <polygon points="95,85 88,82 88,88" class="arrow"/>
+            <path d="M 20,75 Q 30,65 35,55 T 45,50 Q 50,48 55,52 T 70,45 Q 80,35 90,25" class="curve"/>
+        </svg>
+    </div>
+
+    <div class="right-section">
+        <div class="login-container">
+            <h1>Inscription</h1>
+            <p class="subtitle">Créez votre compte IvoireData </p>
+
+            <form  id="Form">
+                <div class="form-group">
+                    <label for="fullname">Nom </label>
+                    <input type="text" id="nom" name="nom" placeholder="Nom" autocomplete="name" required aria-describedby="nameError">
+                    <span id="nameError" class="error-text" role="alert" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="prenom">prenom</label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Prénom" autocomplete="name" required aria-describedby="nameError">
+                    <span id="nameError" class="error-text" role="alert" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adresse e‑mail</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="exemple@domaine.com" required aria-describedby="emailError">
+                    <span id="emailError" class="error-text" role="alert" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="mdp" name="mdp" placeholder="8 caractères minimum" minlength="5" required aria-describedby="passwordError">
+                        <button type="button" class="toggle-password" aria-pressed="false" aria-label="Afficher le mot de passe"  onclick="togglePassword()">👁</button>
+                    </div>
+                    <span id="passwordError" class="error-text" role="alert" aria-live="polite"></span>
+                </div>
+
+                
+                <button type="submit" class="submit-btn">S'inscrire</button>
+                <div class="signup-link">Déjà un compte ? <a href="connexion.html">Se connecter</a></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+            const toggleBtn=document.getElementsByClassName(".toggle-password")
+            const form=document.getElementById("Form").addEventListener("submit", e =>{
+            e.preventDefault();
+            const data={
+                nom:document.getElementById("nom").value,
+                prenom:document.getElementById("prenom").value,
+                email:document.getElementById("email").value,
+                mdp:document.getElementById("mdp").value
+            }
+
+            fetch("http://localhost:8080/api/ArtemsBank/create",{
+                method:'POST',
+                headers:{"Content-Type":"application/json"
+                },
+                body:JSON.stringify(data)
+            })
+            .then(response=>response.json())
+            .then(data=>{
+                console.log(data);
+                
+            })
+
+        })
+            function togglePassword() {
+        const passwordInput = document.getElementById("mdp");
+        const button = document.querySelector(".toggle-password");
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            button.textContent = "🙈"; // mot de passe visible
+        } else {
+            passwordInput.type = "password";
+            button.textContent = "👁"; // mot de passe caché
+        }
+    }
+
+    </script>
+</body>
+</html>
